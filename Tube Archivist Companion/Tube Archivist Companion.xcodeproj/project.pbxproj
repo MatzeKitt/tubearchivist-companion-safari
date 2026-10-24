@@ -1,0 +1,963 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 110;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		8CA4F71C308D126600436F4B /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8CA4F71B308D126600436F4B /* AppDelegate.swift */; };
+		8CA4F71E308D126600436F4B /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8CA4F71D308D126600436F4B /* SceneDelegate.swift */; };
+		8CA4F721308D126600436F4B /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 8CA4F71F308D126600436F4B /* LaunchScreen.storyboard */; };
+		8CA4F724308D126600436F4B /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 8CA4F722308D126600436F4B /* Main.storyboard */; };
+		8CA4F72D308D126600436F4B /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8CA4F72C308D126600436F4B /* AppDelegate.swift */; };
+		8CA4F730308D126600436F4B /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 8CA4F72E308D126600436F4B /* Main.storyboard */; };
+		8CA4F737308D126600436F4B /* Tube Archivist Companion Extension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 8CA4F736308D126600436F4B /* Tube Archivist Companion Extension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		8CA4F741308D126600436F4B /* Tube Archivist Companion Extension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 8CA4F740308D126600436F4B /* Tube Archivist Companion Extension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		8CA4F746308D126600436F4B /* Main.html in Resources */ = {isa = PBXBuildFile; fileRef = 8CA4F70B308D126500436F4B /* Main.html */; };
+		8CA4F747308D126600436F4B /* Main.html in Resources */ = {isa = PBXBuildFile; fileRef = 8CA4F70B308D126500436F4B /* Main.html */; };
+		8CA4F748308D126600436F4B /* Icon.png in Resources */ = {isa = PBXBuildFile; fileRef = 8CA4F70D308D126500436F4B /* Icon.png */; };
+		8CA4F749308D126600436F4B /* Icon.png in Resources */ = {isa = PBXBuildFile; fileRef = 8CA4F70D308D126500436F4B /* Icon.png */; };
+		8CA4F74A308D126600436F4B /* Style.css in Resources */ = {isa = PBXBuildFile; fileRef = 8CA4F70E308D126500436F4B /* Style.css */; };
+		8CA4F74B308D126600436F4B /* Style.css in Resources */ = {isa = PBXBuildFile; fileRef = 8CA4F70E308D126500436F4B /* Style.css */; };
+		8CA4F74C308D126600436F4B /* Script.js in Resources */ = {isa = PBXBuildFile; fileRef = 8CA4F70F308D126500436F4B /* Script.js */; };
+		8CA4F74D308D126600436F4B /* Script.js in Resources */ = {isa = PBXBuildFile; fileRef = 8CA4F70F308D126500436F4B /* Script.js */; };
+		8CA4F74E308D126600436F4B /* ViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8CA4F710308D126500436F4B /* ViewController.swift */; };
+		8CA4F74F308D126600436F4B /* ViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8CA4F710308D126500436F4B /* ViewController.swift */; };
+		8CA4F750308D126600436F4B /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 8CA4F711308D126600436F4B /* Assets.xcassets */; };
+		8CA4F751308D126600436F4B /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 8CA4F711308D126600436F4B /* Assets.xcassets */; };
+		8CA4F752308D126600436F4B /* SafariWebExtensionHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8CA4F713308D126600436F4B /* SafariWebExtensionHandler.swift */; };
+		8CA4F753308D126600436F4B /* SafariWebExtensionHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8CA4F713308D126600436F4B /* SafariWebExtensionHandler.swift */; };
+		8CA4F76C308D126600436F4B /* popup.js in Resources */ = {isa = PBXBuildFile; fileRef = 8CA4F765308D126600436F4B /* popup.js */; };
+		8CA4F76D308D126600436F4B /* index.html in Resources */ = {isa = PBXBuildFile; fileRef = 8CA4F766308D126600436F4B /* index.html */; };
+		8CA4F76E308D126600436F4B /* background.js in Resources */ = {isa = PBXBuildFile; fileRef = 8CA4F767308D126600436F4B /* background.js */; };
+		8CA4F76F308D126600436F4B /* images in Resources */ = {isa = PBXBuildFile; fileRef = 8CA4F768308D126600436F4B /* images */; };
+		8CA4F770308D126600436F4B /* script.js in Resources */ = {isa = PBXBuildFile; fileRef = 8CA4F769308D126600436F4B /* script.js */; };
+		8CA4F771308D126600436F4B /* style.css in Resources */ = {isa = PBXBuildFile; fileRef = 8CA4F76A308D126600436F4B /* style.css */; };
+		8CA4F772308D126600436F4B /* manifest.json in Resources */ = {isa = PBXBuildFile; fileRef = 8CA4F76B308D126600436F4B /* manifest.json */; };
+		8CA4F773308D126600436F4B /* popup.js in Resources */ = {isa = PBXBuildFile; fileRef = 8CA4F765308D126600436F4B /* popup.js */; };
+		8CA4F774308D126600436F4B /* index.html in Resources */ = {isa = PBXBuildFile; fileRef = 8CA4F766308D126600436F4B /* index.html */; };
+		8CA4F775308D126600436F4B /* background.js in Resources */ = {isa = PBXBuildFile; fileRef = 8CA4F767308D126600436F4B /* background.js */; };
+		8CA4F776308D126600436F4B /* images in Resources */ = {isa = PBXBuildFile; fileRef = 8CA4F768308D126600436F4B /* images */; };
+		8CA4F777308D126600436F4B /* script.js in Resources */ = {isa = PBXBuildFile; fileRef = 8CA4F769308D126600436F4B /* script.js */; };
+		8CA4F778308D126600436F4B /* style.css in Resources */ = {isa = PBXBuildFile; fileRef = 8CA4F76A308D126600436F4B /* style.css */; };
+		8CA4F779308D126600436F4B /* manifest.json in Resources */ = {isa = PBXBuildFile; fileRef = 8CA4F76B308D126600436F4B /* manifest.json */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		8CA4F738308D126600436F4B /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 8CA4F705308D126500436F4B /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 8CA4F735308D126600436F4B;
+			remoteInfo = "Tube Archivist Companion Extension (iOS)";
+		};
+		8CA4F742308D126600436F4B /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 8CA4F705308D126500436F4B /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 8CA4F73F308D126600436F4B;
+			remoteInfo = "Tube Archivist Companion Extension (macOS)";
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		8CA4F759308D126600436F4B /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			dstPath = "";
+			dstSubfolder = PlugIns;
+			files = (
+				8CA4F737308D126600436F4B /* Tube Archivist Companion Extension.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+		};
+		8CA4F760308D126600436F4B /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			dstPath = "";
+			dstSubfolder = PlugIns;
+			files = (
+				8CA4F741308D126600436F4B /* Tube Archivist Companion Extension.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		8CA4F70C308D126500436F4B /* Base */ = {isa = PBXFileReference; lastKnownFileType = text.html; name = Base; path = Base.lproj/Main.html; sourceTree = "<group>"; };
+		8CA4F70D308D126500436F4B /* Icon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = Icon.png; sourceTree = "<group>"; };
+		8CA4F70E308D126500436F4B /* Style.css */ = {isa = PBXFileReference; lastKnownFileType = text.css; path = Style.css; sourceTree = "<group>"; };
+		8CA4F70F308D126500436F4B /* Script.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = Script.js; sourceTree = "<group>"; };
+		8CA4F710308D126500436F4B /* ViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewController.swift; sourceTree = "<group>"; };
+		8CA4F711308D126600436F4B /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		8CA4F713308D126600436F4B /* SafariWebExtensionHandler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SafariWebExtensionHandler.swift; sourceTree = "<group>"; };
+		8CA4F718308D126600436F4B /* Tube Archivist Companion.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Tube Archivist Companion.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		8CA4F71B308D126600436F4B /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		8CA4F71D308D126600436F4B /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
+		8CA4F720308D126600436F4B /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/LaunchScreen.storyboard; sourceTree = "<group>"; };
+		8CA4F723308D126600436F4B /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/Main.storyboard; sourceTree = "<group>"; };
+		8CA4F725308D126600436F4B /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		8CA4F72A308D126600436F4B /* Tube Archivist Companion.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Tube Archivist Companion.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		8CA4F72C308D126600436F4B /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		8CA4F72F308D126600436F4B /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/Main.storyboard; sourceTree = "<group>"; };
+		8CA4F731308D126600436F4B /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		8CA4F736308D126600436F4B /* Tube Archivist Companion Extension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = "Tube Archivist Companion Extension.appex"; sourceTree = BUILT_PRODUCTS_DIR; };
+		8CA4F73B308D126600436F4B /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		8CA4F740308D126600436F4B /* Tube Archivist Companion Extension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = "Tube Archivist Companion Extension.appex"; sourceTree = BUILT_PRODUCTS_DIR; };
+		8CA4F745308D126600436F4B /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		8CA4F765308D126600436F4B /* popup.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; name = popup.js; path = ../../extension/popup.js; sourceTree = "<group>"; };
+		8CA4F766308D126600436F4B /* index.html */ = {isa = PBXFileReference; lastKnownFileType = text.html; name = index.html; path = ../../extension/index.html; sourceTree = "<group>"; };
+		8CA4F767308D126600436F4B /* background.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; name = background.js; path = ../../extension/background.js; sourceTree = "<group>"; };
+		8CA4F768308D126600436F4B /* images */ = {isa = PBXFileReference; lastKnownFileType = folder; name = images; path = ../../extension/images; sourceTree = "<group>"; };
+		8CA4F769308D126600436F4B /* script.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; name = script.js; path = ../../extension/script.js; sourceTree = "<group>"; };
+		8CA4F76A308D126600436F4B /* style.css */ = {isa = PBXFileReference; lastKnownFileType = text.css; name = style.css; path = ../../extension/style.css; sourceTree = "<group>"; };
+		8CA4F76B308D126600436F4B /* manifest.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; name = manifest.json; path = ../../extension/manifest.json; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		8CA4F715308D126600436F4B /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			files = (
+			);
+		};
+		8CA4F727308D126600436F4B /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			files = (
+			);
+		};
+		8CA4F733308D126600436F4B /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			files = (
+			);
+		};
+		8CA4F73D308D126600436F4B /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			files = (
+			);
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		8CA4F704308D126500436F4B = {
+			isa = PBXGroup;
+			children = (
+				8CA4F709308D126500436F4B /* Shared (App) */,
+				8CA4F712308D126600436F4B /* Shared (Extension) */,
+				8CA4F71A308D126600436F4B /* iOS (App) */,
+				8CA4F72B308D126600436F4B /* macOS (App) */,
+				8CA4F73A308D126600436F4B /* iOS (Extension) */,
+				8CA4F744308D126600436F4B /* macOS (Extension) */,
+				8CA4F719308D126600436F4B /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		8CA4F709308D126500436F4B /* Shared (App) */ = {
+			isa = PBXGroup;
+			children = (
+				8CA4F710308D126500436F4B /* ViewController.swift */,
+				8CA4F711308D126600436F4B /* Assets.xcassets */,
+				8CA4F70A308D126500436F4B /* Resources */,
+			);
+			path = "Shared (App)";
+			sourceTree = "<group>";
+		};
+		8CA4F70A308D126500436F4B /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				8CA4F70B308D126500436F4B /* Main.html */,
+				8CA4F70D308D126500436F4B /* Icon.png */,
+				8CA4F70E308D126500436F4B /* Style.css */,
+				8CA4F70F308D126500436F4B /* Script.js */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		8CA4F712308D126600436F4B /* Shared (Extension) */ = {
+			isa = PBXGroup;
+			children = (
+				8CA4F764308D126600436F4B /* Resources */,
+				8CA4F713308D126600436F4B /* SafariWebExtensionHandler.swift */,
+			);
+			path = "Shared (Extension)";
+			sourceTree = "<group>";
+		};
+		8CA4F719308D126600436F4B /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				8CA4F718308D126600436F4B /* Tube Archivist Companion.app */,
+				8CA4F72A308D126600436F4B /* Tube Archivist Companion.app */,
+				8CA4F736308D126600436F4B /* Tube Archivist Companion Extension.appex */,
+				8CA4F740308D126600436F4B /* Tube Archivist Companion Extension.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		8CA4F71A308D126600436F4B /* iOS (App) */ = {
+			isa = PBXGroup;
+			children = (
+				8CA4F71B308D126600436F4B /* AppDelegate.swift */,
+				8CA4F71D308D126600436F4B /* SceneDelegate.swift */,
+				8CA4F71F308D126600436F4B /* LaunchScreen.storyboard */,
+				8CA4F722308D126600436F4B /* Main.storyboard */,
+				8CA4F725308D126600436F4B /* Info.plist */,
+			);
+			path = "iOS (App)";
+			sourceTree = "<group>";
+		};
+		8CA4F72B308D126600436F4B /* macOS (App) */ = {
+			isa = PBXGroup;
+			children = (
+				8CA4F72C308D126600436F4B /* AppDelegate.swift */,
+				8CA4F72E308D126600436F4B /* Main.storyboard */,
+				8CA4F731308D126600436F4B /* Info.plist */,
+			);
+			path = "macOS (App)";
+			sourceTree = "<group>";
+		};
+		8CA4F73A308D126600436F4B /* iOS (Extension) */ = {
+			isa = PBXGroup;
+			children = (
+				8CA4F73B308D126600436F4B /* Info.plist */,
+			);
+			path = "iOS (Extension)";
+			sourceTree = "<group>";
+		};
+		8CA4F744308D126600436F4B /* macOS (Extension) */ = {
+			isa = PBXGroup;
+			children = (
+				8CA4F745308D126600436F4B /* Info.plist */,
+			);
+			path = "macOS (Extension)";
+			sourceTree = "<group>";
+		};
+		8CA4F764308D126600436F4B /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				8CA4F765308D126600436F4B /* popup.js */,
+				8CA4F766308D126600436F4B /* index.html */,
+				8CA4F767308D126600436F4B /* background.js */,
+				8CA4F768308D126600436F4B /* images */,
+				8CA4F769308D126600436F4B /* script.js */,
+				8CA4F76A308D126600436F4B /* style.css */,
+				8CA4F76B308D126600436F4B /* manifest.json */,
+			);
+			name = Resources;
+			path = "Shared (Extension)";
+			sourceTree = SOURCE_ROOT;
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		8CA4F717308D126600436F4B /* Tube Archivist Companion (iOS) */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 8CA4F75A308D126600436F4B /* Build configuration list for PBXNativeTarget "Tube Archivist Companion (iOS)" */;
+			buildPhases = (
+				8CA4F714308D126600436F4B /* Sources */,
+				8CA4F715308D126600436F4B /* Frameworks */,
+				8CA4F716308D126600436F4B /* Resources */,
+				8CA4F759308D126600436F4B /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				8CA4F739308D126600436F4B /* PBXTargetDependency */,
+			);
+			name = "Tube Archivist Companion (iOS)";
+			productName = "Tube Archivist Companion (iOS)";
+			productReference = 8CA4F718308D126600436F4B /* Tube Archivist Companion.app */;
+			productType = "com.apple.product-type.application";
+		};
+		8CA4F729308D126600436F4B /* Tube Archivist Companion (macOS) */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 8CA4F761308D126600436F4B /* Build configuration list for PBXNativeTarget "Tube Archivist Companion (macOS)" */;
+			buildPhases = (
+				8CA4F726308D126600436F4B /* Sources */,
+				8CA4F727308D126600436F4B /* Frameworks */,
+				8CA4F728308D126600436F4B /* Resources */,
+				8CA4F760308D126600436F4B /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				8CA4F743308D126600436F4B /* PBXTargetDependency */,
+			);
+			name = "Tube Archivist Companion (macOS)";
+			productName = "Tube Archivist Companion (macOS)";
+			productReference = 8CA4F72A308D126600436F4B /* Tube Archivist Companion.app */;
+			productType = "com.apple.product-type.application";
+		};
+		8CA4F735308D126600436F4B /* Tube Archivist Companion Extension (iOS) */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 8CA4F756308D126600436F4B /* Build configuration list for PBXNativeTarget "Tube Archivist Companion Extension (iOS)" */;
+			buildPhases = (
+				8CA4F732308D126600436F4B /* Sources */,
+				8CA4F733308D126600436F4B /* Frameworks */,
+				8CA4F734308D126600436F4B /* Resources */,
+			);
+			buildRules = (
+			);
+			name = "Tube Archivist Companion Extension (iOS)";
+			productName = "Tube Archivist Companion Extension (iOS)";
+			productReference = 8CA4F736308D126600436F4B /* Tube Archivist Companion Extension.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		8CA4F73F308D126600436F4B /* Tube Archivist Companion Extension (macOS) */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 8CA4F75D308D126600436F4B /* Build configuration list for PBXNativeTarget "Tube Archivist Companion Extension (macOS)" */;
+			buildPhases = (
+				8CA4F73C308D126600436F4B /* Sources */,
+				8CA4F73D308D126600436F4B /* Frameworks */,
+				8CA4F73E308D126600436F4B /* Resources */,
+			);
+			buildRules = (
+			);
+			name = "Tube Archivist Companion Extension (macOS)";
+			productName = "Tube Archivist Companion Extension (macOS)";
+			productReference = 8CA4F740308D126600436F4B /* Tube Archivist Companion Extension.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		8CA4F705308D126500436F4B /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2710;
+				LastUpgradeCheck = 2710;
+				TargetAttributes = {
+					8CA4F717308D126600436F4B = {
+						CreatedOnToolsVersion = 27.1;
+					};
+					8CA4F729308D126600436F4B = {
+						CreatedOnToolsVersion = 27.1;
+					};
+					8CA4F735308D126600436F4B = {
+						CreatedOnToolsVersion = 27.1;
+					};
+					8CA4F73F308D126600436F4B = {
+						CreatedOnToolsVersion = 27.1;
+					};
+				};
+			};
+			buildConfigurationList = 8CA4F708308D126500436F4B /* Build configuration list for PBXProject "Tube Archivist Companion" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 8CA4F704308D126500436F4B;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 8CA4F719308D126600436F4B /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				8CA4F717308D126600436F4B /* Tube Archivist Companion (iOS) */,
+				8CA4F729308D126600436F4B /* Tube Archivist Companion (macOS) */,
+				8CA4F735308D126600436F4B /* Tube Archivist Companion Extension (iOS) */,
+				8CA4F73F308D126600436F4B /* Tube Archivist Companion Extension (macOS) */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		8CA4F716308D126600436F4B /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			files = (
+				8CA4F748308D126600436F4B /* Icon.png in Resources */,
+				8CA4F721308D126600436F4B /* LaunchScreen.storyboard in Resources */,
+				8CA4F746308D126600436F4B /* Main.html in Resources */,
+				8CA4F74C308D126600436F4B /* Script.js in Resources */,
+				8CA4F750308D126600436F4B /* Assets.xcassets in Resources */,
+				8CA4F724308D126600436F4B /* Main.storyboard in Resources */,
+				8CA4F74A308D126600436F4B /* Style.css in Resources */,
+			);
+		};
+		8CA4F728308D126600436F4B /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			files = (
+				8CA4F749308D126600436F4B /* Icon.png in Resources */,
+				8CA4F74B308D126600436F4B /* Style.css in Resources */,
+				8CA4F730308D126600436F4B /* Main.storyboard in Resources */,
+				8CA4F74D308D126600436F4B /* Script.js in Resources */,
+				8CA4F751308D126600436F4B /* Assets.xcassets in Resources */,
+				8CA4F747308D126600436F4B /* Main.html in Resources */,
+			);
+		};
+		8CA4F734308D126600436F4B /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			files = (
+				8CA4F777308D126600436F4B /* script.js in Resources */,
+				8CA4F779308D126600436F4B /* manifest.json in Resources */,
+				8CA4F778308D126600436F4B /* style.css in Resources */,
+				8CA4F776308D126600436F4B /* images in Resources */,
+				8CA4F773308D126600436F4B /* popup.js in Resources */,
+				8CA4F775308D126600436F4B /* background.js in Resources */,
+				8CA4F774308D126600436F4B /* index.html in Resources */,
+			);
+		};
+		8CA4F73E308D126600436F4B /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			files = (
+				8CA4F770308D126600436F4B /* script.js in Resources */,
+				8CA4F772308D126600436F4B /* manifest.json in Resources */,
+				8CA4F771308D126600436F4B /* style.css in Resources */,
+				8CA4F76F308D126600436F4B /* images in Resources */,
+				8CA4F76C308D126600436F4B /* popup.js in Resources */,
+				8CA4F76E308D126600436F4B /* background.js in Resources */,
+				8CA4F76D308D126600436F4B /* index.html in Resources */,
+			);
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		8CA4F714308D126600436F4B /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			files = (
+				8CA4F74E308D126600436F4B /* ViewController.swift in Sources */,
+				8CA4F71C308D126600436F4B /* AppDelegate.swift in Sources */,
+				8CA4F71E308D126600436F4B /* SceneDelegate.swift in Sources */,
+			);
+		};
+		8CA4F726308D126600436F4B /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			files = (
+				8CA4F74F308D126600436F4B /* ViewController.swift in Sources */,
+				8CA4F72D308D126600436F4B /* AppDelegate.swift in Sources */,
+			);
+		};
+		8CA4F732308D126600436F4B /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			files = (
+				8CA4F752308D126600436F4B /* SafariWebExtensionHandler.swift in Sources */,
+			);
+		};
+		8CA4F73C308D126600436F4B /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			files = (
+				8CA4F753308D126600436F4B /* SafariWebExtensionHandler.swift in Sources */,
+			);
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		8CA4F739308D126600436F4B /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 8CA4F735308D126600436F4B /* Tube Archivist Companion Extension (iOS) */;
+			targetProxy = 8CA4F738308D126600436F4B /* PBXContainerItemProxy */;
+		};
+		8CA4F743308D126600436F4B /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 8CA4F73F308D126600436F4B /* Tube Archivist Companion Extension (macOS) */;
+			targetProxy = 8CA4F742308D126600436F4B /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin PBXVariantGroup section */
+		8CA4F70B308D126500436F4B /* Main.html */ = {
+			isa = PBXVariantGroup;
+			children = (
+				8CA4F70C308D126500436F4B /* Base */,
+			);
+			name = Main.html;
+			sourceTree = "<group>";
+		};
+		8CA4F71F308D126600436F4B /* LaunchScreen.storyboard */ = {
+			isa = PBXVariantGroup;
+			children = (
+				8CA4F720308D126600436F4B /* Base */,
+			);
+			name = LaunchScreen.storyboard;
+			sourceTree = "<group>";
+		};
+		8CA4F722308D126600436F4B /* Main.storyboard */ = {
+			isa = PBXVariantGroup;
+			children = (
+				8CA4F723308D126600436F4B /* Base */,
+			);
+			name = Main.storyboard;
+			sourceTree = "<group>";
+		};
+		8CA4F72E308D126600436F4B /* Main.storyboard */ = {
+			isa = PBXVariantGroup;
+			children = (
+				8CA4F72F308D126600436F4B /* Base */,
+			);
+			name = Main.storyboard;
+			sourceTree = "<group>";
+		};
+/* End PBXVariantGroup section */
+
+/* Begin XCBuildConfiguration section */
+		8CA4F754308D126600436F4B /* Debug configuration for PBXProject "Tube Archivist Companion" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		8CA4F755308D126600436F4B /* Release configuration for PBXProject "Tube Archivist Companion" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SWIFT_COMPILATION_MODE = wholemodule;
+			};
+			name = Release;
+		};
+		8CA4F757308D126600436F4B /* Debug configuration for PBXNativeTarget "Tube Archivist Companion Extension (iOS)" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = QR2CW5GWB2;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "iOS (Extension)/Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "Tube Archivist Companion Extension";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 0.5.0;
+				OTHER_LDFLAGS = (
+					"-framework",
+					SafariServices,
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = media.kitt.TubeArchivistCompanion.Extension;
+				PRODUCT_NAME = "Tube Archivist Companion Extension";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		8CA4F758308D126600436F4B /* Release configuration for PBXNativeTarget "Tube Archivist Companion Extension (iOS)" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = QR2CW5GWB2;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "iOS (Extension)/Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "Tube Archivist Companion Extension";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 0.5.0;
+				OTHER_LDFLAGS = (
+					"-framework",
+					SafariServices,
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = media.kitt.TubeArchivistCompanion.Extension;
+				PRODUCT_NAME = "Tube Archivist Companion Extension";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		8CA4F75B308D126600436F4B /* Debug configuration for PBXNativeTarget "Tube Archivist Companion (iOS)" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = QR2CW5GWB2;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "iOS (App)/Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "Tube Archivist Companion";
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
+				INFOPLIST_KEY_UIMainStoryboardFile = Main;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 0.5.0;
+				OTHER_LDFLAGS = (
+					"-framework",
+					SafariServices,
+					"-framework",
+					WebKit,
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = media.kitt.TubeArchivistCompanion;
+				PRODUCT_NAME = "Tube Archivist Companion";
+				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		8CA4F75C308D126600436F4B /* Release configuration for PBXNativeTarget "Tube Archivist Companion (iOS)" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = QR2CW5GWB2;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "iOS (App)/Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "Tube Archivist Companion";
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
+				INFOPLIST_KEY_UIMainStoryboardFile = Main;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 0.5.0;
+				OTHER_LDFLAGS = (
+					"-framework",
+					SafariServices,
+					"-framework",
+					WebKit,
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = media.kitt.TubeArchivistCompanion;
+				PRODUCT_NAME = "Tube Archivist Companion";
+				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		8CA4F75E308D126600436F4B /* Debug configuration for PBXNativeTarget "Tube Archivist Companion Extension (macOS)" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = QR2CW5GWB2;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_USER_SELECTED_FILES = readonly;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "macOS (Extension)/Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "Tube Archivist Companion Extension";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 12.0;
+				MARKETING_VERSION = 0.5.0;
+				OTHER_LDFLAGS = (
+					"-framework",
+					SafariServices,
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = media.kitt.TubeArchivistCompanion.Extension;
+				PRODUCT_NAME = "Tube Archivist Companion Extension";
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		8CA4F75F308D126600436F4B /* Release configuration for PBXNativeTarget "Tube Archivist Companion Extension (macOS)" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = QR2CW5GWB2;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_USER_SELECTED_FILES = readonly;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "macOS (Extension)/Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "Tube Archivist Companion Extension";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 12.0;
+				MARKETING_VERSION = 0.5.0;
+				OTHER_LDFLAGS = (
+					"-framework",
+					SafariServices,
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = media.kitt.TubeArchivistCompanion.Extension;
+				PRODUCT_NAME = "Tube Archivist Companion Extension";
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		8CA4F762308D126600436F4B /* Debug configuration for PBXNativeTarget "Tube Archivist Companion (macOS)" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = QR2CW5GWB2;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_OUTGOING_NETWORK_CONNECTIONS = YES;
+				ENABLE_USER_SELECTED_FILES = readonly;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "macOS (App)/Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "Tube Archivist Companion";
+				INFOPLIST_KEY_NSMainStoryboardFile = Main;
+				INFOPLIST_KEY_NSPrincipalClass = NSApplication;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 12.0;
+				MARKETING_VERSION = 0.5.0;
+				OTHER_LDFLAGS = (
+					"-framework",
+					SafariServices,
+					"-framework",
+					WebKit,
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = media.kitt.TubeArchivistCompanion;
+				PRODUCT_NAME = "Tube Archivist Companion";
+				REGISTER_APP_GROUPS = YES;
+				SDKROOT = macosx;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		8CA4F763308D126600436F4B /* Release configuration for PBXNativeTarget "Tube Archivist Companion (macOS)" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = QR2CW5GWB2;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_OUTGOING_NETWORK_CONNECTIONS = YES;
+				ENABLE_USER_SELECTED_FILES = readonly;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "macOS (App)/Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "Tube Archivist Companion";
+				INFOPLIST_KEY_NSMainStoryboardFile = Main;
+				INFOPLIST_KEY_NSPrincipalClass = NSApplication;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 12.0;
+				MARKETING_VERSION = 0.5.0;
+				OTHER_LDFLAGS = (
+					"-framework",
+					SafariServices,
+					"-framework",
+					WebKit,
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = media.kitt.TubeArchivistCompanion;
+				PRODUCT_NAME = "Tube Archivist Companion";
+				REGISTER_APP_GROUPS = YES;
+				SDKROOT = macosx;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		8CA4F708308D126500436F4B /* Build configuration list for PBXProject "Tube Archivist Companion" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				8CA4F754308D126600436F4B /* Debug configuration for PBXProject "Tube Archivist Companion" */,
+				8CA4F755308D126600436F4B /* Release configuration for PBXProject "Tube Archivist Companion" */,
+			);
+			defaultConfigurationName = Release;
+		};
+		8CA4F756308D126600436F4B /* Build configuration list for PBXNativeTarget "Tube Archivist Companion Extension (iOS)" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				8CA4F757308D126600436F4B /* Debug configuration for PBXNativeTarget "Tube Archivist Companion Extension (iOS)" */,
+				8CA4F758308D126600436F4B /* Release configuration for PBXNativeTarget "Tube Archivist Companion Extension (iOS)" */,
+			);
+			defaultConfigurationName = Release;
+		};
+		8CA4F75A308D126600436F4B /* Build configuration list for PBXNativeTarget "Tube Archivist Companion (iOS)" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				8CA4F75B308D126600436F4B /* Debug configuration for PBXNativeTarget "Tube Archivist Companion (iOS)" */,
+				8CA4F75C308D126600436F4B /* Release configuration for PBXNativeTarget "Tube Archivist Companion (iOS)" */,
+			);
+			defaultConfigurationName = Release;
+		};
+		8CA4F75D308D126600436F4B /* Build configuration list for PBXNativeTarget "Tube Archivist Companion Extension (macOS)" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				8CA4F75E308D126600436F4B /* Debug configuration for PBXNativeTarget "Tube Archivist Companion Extension (macOS)" */,
+				8CA4F75F308D126600436F4B /* Release configuration for PBXNativeTarget "Tube Archivist Companion Extension (macOS)" */,
+			);
+			defaultConfigurationName = Release;
+		};
+		8CA4F761308D126600436F4B /* Build configuration list for PBXNativeTarget "Tube Archivist Companion (macOS)" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				8CA4F762308D126600436F4B /* Debug configuration for PBXNativeTarget "Tube Archivist Companion (macOS)" */,
+				8CA4F763308D126600436F4B /* Release configuration for PBXNativeTarget "Tube Archivist Companion (macOS)" */,
+			);
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 8CA4F705308D126500436F4B /* Project object */;
+	validationLevel = 1;
+}

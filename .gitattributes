@@ -1,0 +1,2 @@
+# keep the upstream files byte for byte so re-syncs produce clean diffs
+extension/** -text

@@ -1,0 +1,15 @@
+diff --git a/extension/background.js b/extension/background.js
+index 3289552..f7c9a6f 100644
+--- a/extension/background.js
++++ b/extension/background.js
+@@ -311,8 +311,8 @@ function handleMessage(request, sender, sendResponse) {
+     .catch(e => {
+       console.log(e);
+       let message = e?.message ?? e;
+-      if (message === 'Failed to fetch') {
+-        // chrome's error message for failed `fetch` is not very user-friendly
++      if (message === 'Failed to fetch' || message === 'Load failed') {
++        // chrome's and safari's error messages for failed `fetch` are not very user-friendly
+         message = 'Could not connect to server';
+       }
+       sendResponse({ success: false, value: message });

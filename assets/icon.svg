@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <!-- vector redraw of the Tube Archivist Companion icon (extension/images/icon.png) -->
+  <mask id="ring-cut">
+    <rect x="0" y="0" width="200" height="200" fill="#fff"/>
+    <polygon points="76.25,100 260,-17.6 260,217.6" fill="#000"/>
+    <rect x="-10" y="88" width="85" height="38" fill="#000"/>
+  </mask>
+  <circle cx="122" cy="100" r="80.9" fill="none" stroke="#2b9d8a" stroke-width="34.25" mask="url(#ring-cut)"/>
+  <rect x="9" y="94.5" width="69" height="25" rx="12.5" fill="#98d2c7"/>
+  <path d="M113,61 A9.75,9.75 0 0 1 132.5,61 L132.5,118.75 L146.25,105 L153.5,113.75 L122.75,144.5 L92,113.75 L99.25,105 L113,118.75 Z" fill="#98d2c7"/>
+</svg>

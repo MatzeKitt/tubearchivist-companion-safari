@@ -1,0 +1,30 @@
+diff --git a/extension/popup.js b/extension/popup.js
+index a9226fd..acd751f 100644
+--- a/extension/popup.js
++++ b/extension/popup.js
+@@ -59,9 +59,24 @@ document.getElementById('save-login').addEventListener('click', function () {
+         apiKey: document.getElementById('api-key').value,
+       },
+     };
++    // Safari only lifts CORS for the background script on granted hosts,
++    // request access while the click still counts as a user gesture
++    let hostAccess = browserType.permissions.request({
++      origins: [`${parsed.protocol}//${parsed.hostname}/*`],
++    });
+     browserType.storage.local.set(toStore, function () {
+       console.log('Stored connection details: ' + JSON.stringify(toStore));
+-      pingBackend();
++      hostAccess.then(
++        granted => {
++          if (granted) {
++            pingBackend();
++          } else {
++            setStatusIcon(false);
++            setError(`Access to ${parsed.hostname} is required to connect to Tube Archivist`);
++          }
++        },
++        e => setError(e.message),
++      );
+     });
+   } catch (e) {
+     setError(e.message);
