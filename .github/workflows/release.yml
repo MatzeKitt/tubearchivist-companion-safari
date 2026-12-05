@@ -1,10 +1,12 @@
 name: Release
 
 # Pushing a tag like v0.5.0 builds the Mac app, signs it with Developer ID,
-# notarizes it and publishes a GitHub release with the zipped app. The tag must
-# match the upstream version in extension/manifest.json. For a Safari-only fix
-# on the same upstream version, add a revision: v0.5.0-1, v0.5.0-2, …
-# The iOS app isn't released here.
+# notarizes it, signs the update for Sparkle and publishes a GitHub release with
+# the zipped app and appcast.xml. The app reads its feed from
+# releases/latest/download/appcast.xml, so every release replaces the feed of the
+# one before. The tag must match the upstream version in extension/manifest.json.
+# For a Safari-only fix on the same upstream version, add a revision: v0.5.0-1,
+# v0.5.0-2, … The iOS app isn't released here.
 #
 # Secrets:
 #   DEVELOPER_ID_P12           base64 of the Developer ID Application .p12
@@ -12,6 +14,8 @@ name: Release
 #   NOTARY_KEY                 App Store Connect API key, the .p8 file's content
 #   NOTARY_KEY_ID              its key ID
 #   NOTARY_ISSUER_ID           the issuer ID shown above the team keys
+#   SPARKLE_PRIVATE_KEY        EdDSA key for the appcast; keep it when the
+#                              certificate changes, or installed apps reject updates
 
 on:
   push:
@@ -52,7 +56,8 @@ jobs:
             echo "::error::Tag $GITHUB_REF_NAME doesn't match version $manifest_version in extension/manifest.json."
             exit 1
           fi
-          # CFBundleVersion may only contain numbers and dots, and must grow with every release.
+          # CFBundleVersion may only contain numbers and dots, and must grow with every
+          # release, as Sparkle compares it: 0.5.0 < 0.5.0.1 < 0.5.1.
           build="$version${revision:+.$revision}"
           echo "VERSION=$version" >> "$GITHUB_ENV"
           echo "BUILD=$build" >> "$GITHUB_ENV"
@@ -95,7 +100,8 @@ jobs:
           xcodebuild -version
           # Developer ID with the hardened runtime and secure timestamps, as notarization
           # requires. The arguments outrank the project, which signs for development, and
-          # apply to the embedded extension as well.
+          # apply to the embedded extension as well. The export re-signs Sparkle's nested
+          # XPC services and helpers.
           xcodebuild -project "$PROJECT" -scheme "$SCHEME" -configuration Release \
             -destination 'generic/platform=macOS' \
             -derivedDataPath "$DERIVED_DATA" \
@@ -109,6 +115,11 @@ jobs:
             -exportOptionsPlist "$EXPORT_OPTIONS"
           codesign --verify --deep --strict --verbose=2 "$EXPORT_PATH/$APP_NAME.app"
           codesign -dv "$EXPORT_PATH/$APP_NAME.app/Contents/PlugIns/$APP_NAME Extension.appex"
+          # Without it, the sandboxed app can't reach Sparkle's installer and updates fail.
+          codesign -d --entitlements - "$EXPORT_PATH/$APP_NAME.app" 2>/dev/null | grep -q -- '-spki' || {
+            echo "::error::The app lacks the mach-lookup entitlement for Sparkle's installer."
+            exit 1
+          }
 
       - name: Notarize
         env:
@@ -144,9 +155,13 @@ jobs:
 
       - name: Package
         run: |
-          ditto -c -k --sequesterRsrc --keepParent "$EXPORT_PATH/$APP_NAME.app" "$ARCHIVE"
+          app="$EXPORT_PATH/$APP_NAME.app"
+          ditto -c -k --sequesterRsrc --keepParent "$app" "$ARCHIVE"
+          echo "MINIMUM_SYSTEM_VERSION=$(/usr/libexec/PlistBuddy -c 'Print :LSMinimumSystemVersion' "$app/Contents/Info.plist")" >> "$GITHUB_ENV"
 
       - name: Write release notes
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           # checkout turns annotated tags into lightweight ones, so fetch them again.
           git fetch --force --tags
@@ -157,12 +172,53 @@ jobs:
           else
             git log --no-merges --format='- %s' "$GITHUB_REF_NAME" > notes.md
           fi
+          gh api markdown -f text="$(cat notes.md)" -f mode=gfm -f context="$GITHUB_REPOSITORY" > notes.html
+
+      - name: Sign update and write appcast
+        env:
+          SPARKLE_PRIVATE_KEY: ${{ secrets.SPARKLE_PRIVATE_KEY }}
+        run: |
+          if [ -z "$SPARKLE_PRIVATE_KEY" ]; then
+            echo "::error::The SPARKLE_PRIVATE_KEY secret is missing."
+            exit 1
+          fi
+          # The key is a base64 Ed25519 seed. Derive its public key and compare it with the
+          # app's, or installed apps would reject the update. macOS' LibreSSL lacks Ed25519.
+          openssl="$(brew --prefix openssl@3 2>/dev/null)/bin/openssl"
+          [ -x "$openssl" ] || { brew install openssl@3; openssl="$(brew --prefix openssl@3)/bin/openssl"; }
+          public_key=$({ printf '302e020100300506032b657004220420' | xxd -r -p
+            echo "$SPARKLE_PRIVATE_KEY" | base64 --decode | head -c 32
+          } | "$openssl" pkey -inform DER -pubout -outform DER | tail -c 32 | base64)
+          app_public_key=$(/usr/libexec/PlistBuddy -c 'Print :SUPublicEDKey' "$EXPORT_PATH/$APP_NAME.app/Contents/Info.plist")
+          if [ "$public_key" != "$app_public_key" ]; then
+            echo "::error::SPARKLE_PRIVATE_KEY doesn't match SUPublicEDKey $app_public_key in the app."
+            exit 1
+          fi
+          signature=$(echo "$SPARKLE_PRIVATE_KEY" | "$DERIVED_DATA/SourcePackages/artifacts/sparkle/Sparkle/bin/sign_update" --ed-key-file - "$ARCHIVE")
+          cat > appcast.xml <<XML
+          <?xml version="1.0" encoding="utf-8"?>
+          <rss version="2.0" xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle">
+            <channel>
+              <title>Tube Archivist Companion</title>
+              <item>
+                <title>Version ${GITHUB_REF_NAME#v}</title>
+                <pubDate>$(LC_ALL=C date -u '+%a, %d %b %Y %H:%M:%S +0000')</pubDate>
+                <sparkle:version>$BUILD</sparkle:version>
+                <sparkle:shortVersionString>$VERSION</sparkle:shortVersionString>
+                <sparkle:minimumSystemVersion>$MINIMUM_SYSTEM_VERSION</sparkle:minimumSystemVersion>
+                <description><![CDATA[$(cat notes.html)]]></description>
+                <enclosure url="https://github.com/$GITHUB_REPOSITORY/releases/download/$GITHUB_REF_NAME/$ARCHIVE" type="application/octet-stream" $signature/>
+              </item>
+            </channel>
+          </rss>
+          XML
+          xmllint --noout appcast.xml
 
       - name: Publish release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "$GITHUB_REF_NAME" "$ARCHIVE" \
+          gh release create "$GITHUB_REF_NAME" "$ARCHIVE" appcast.xml \
             --verify-tag --title "Tube Archivist Companion ${GITHUB_REF_NAME#v}" --notes-file notes.md
 
       - name: Remove signing keychain

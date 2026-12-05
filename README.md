@@ -11,7 +11,9 @@ The extension itself is upstream's code. This repository adds the Safari manifes
 3. Open the app once, then enable the extension in Safari → Settings → Extensions.
 4. Continue with step 4 of [Build and run](#build-and-run).
 
-The app is signed with Developer ID and notarized, so it opens without a Gatekeeper warning. It doesn't update itself. Download new releases manually.
+The app is signed with Developer ID and notarized, so it opens without a Gatekeeper warning.
+
+The app updates itself with [Sparkle](https://sparkle-project.org). It checks for updates once a day while it's open, or whenever you choose Tube Archivist Companion → Check for Updates…. The extension runs in Safari without the app, so open the app now and then to get updates.
 
 ## Layout
 
@@ -73,7 +75,7 @@ git push origin v0.5.0
 
 The tag must match the version in `extension/manifest.json`, which `scripts/sync-upstream.sh` sets to upstream's version. For a Safari-only fix on the same upstream version, add a revision: `v0.5.0-1`, `v0.5.0-2`, and so on. The [release workflow](.github/workflows/release.yml) sets `MARKETING_VERSION` to the upstream version and `CURRENT_PROJECT_VERSION` to the version plus the revision (`0.5.0.1`). The release notes come from the tag message. A lightweight tag gets a list of commits since the previous tag instead.
 
-The workflow archives the `Tube Archivist Companion (macOS)` scheme with the Developer ID Application certificate and the hardened runtime. It exports the archive with [ExportOptions-DeveloperID.plist](Tube%20Archivist%20Companion/ExportOptions-DeveloperID.plist), notarizes the app, staples the ticket and uploads the zipped app to a GitHub release. Signing needs these repository secrets:
+The workflow archives the `Tube Archivist Companion (macOS)` scheme with the Developer ID Application certificate and the hardened runtime. It exports the archive with [ExportOptions-DeveloperID.plist](Tube%20Archivist%20Companion/ExportOptions-DeveloperID.plist), which re-signs Sparkle's nested helpers, notarizes the app and staples the ticket. It publishes the zipped app together with `appcast.xml`, the Sparkle feed the app reads from the latest release. Signing needs these repository secrets:
 
 | Secret | Content |
 | --- | --- |
@@ -82,6 +84,7 @@ The workflow archives the `Tube Archivist Companion (macOS)` scheme with the Dev
 | `NOTARY_KEY` | An App Store Connect API key (`.p8` file content), Developer role |
 | `NOTARY_KEY_ID` | That key's ID |
 | `NOTARY_ISSUER_ID` | The issuer ID shown above the team keys |
+| `SPARKLE_PRIVATE_KEY` | The EdDSA key that signs updates |
 
 ```sh
 base64 -i DeveloperID.p12 | gh secret set DEVELOPER_ID_P12
@@ -92,6 +95,20 @@ gh secret set NOTARY_ISSUER_ID
 ```
 
 The API key is created in App Store Connect under Users and Access → Integrations → Team Keys. `gh secret set` without input asks for the value.
+
+### Sparkle
+
+Updates are signed with an EdDSA key. The public key is `SUPublicEDKey` in [Info.plist](Tube%20Archivist%20Companion/macOS%20(App)/Info.plist). The private key lives in the login keychain under the account `tubearchivist-companion` and in the `SPARKLE_PRIVATE_KEY` repository secret. Keep it: installed apps reject updates signed with a different key. The workflow stops if the secret doesn't match the public key. To set the secret from the keychain:
+
+```sh
+xcodebuild -resolvePackageDependencies -project "Tube Archivist Companion/Tube Archivist Companion.xcodeproj" \
+    -scheme "Tube Archivist Companion (macOS)" -derivedDataPath build/DerivedData
+build/DerivedData/SourcePackages/artifacts/sparkle/Sparkle/bin/generate_keys --account tubearchivist-companion -x sparkle-key.txt
+gh secret set SPARKLE_PRIVATE_KEY < sparkle-key.txt
+rm sparkle-key.txt
+```
+
+The app is sandboxed, so Sparkle installs updates through its installer launcher service (`SUEnableInstallerLauncherService` in `Info.plist`). The [entitlements](Tube%20Archivist%20Companion/macOS%20(App)/macOS%20(App).entitlements) allow the app to reach it. Commit `Package.resolved` again whenever the Sparkle package changes.
 
 The iOS app isn't released by the workflow.
 

@@ -4,5 +4,13 @@
 <dict>
 	<key>SFSafariWebExtensionConverterVersion</key>
 	<string>27.1</string>
+	<key>SUFeedURL</key>
+	<string>https://github.com/MatzeKitt/tubearchivist-companion-safari/releases/latest/download/appcast.xml</string>
+	<key>SUPublicEDKey</key>
+	<string>H5LWqq7YLqpa/RTosOD25vdfD/gCpvLQ+biIfaZX4oU=</string>
+	<key>SUEnableAutomaticChecks</key>
+	<true/>
+	<key>SUEnableInstallerLauncherService</key>
+	<true/>
 </dict>
 </plist>

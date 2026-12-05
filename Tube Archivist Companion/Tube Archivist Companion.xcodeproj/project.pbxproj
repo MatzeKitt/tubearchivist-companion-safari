@@ -43,6 +43,7 @@
 		8CA4F777308D126600436F4B /* script.js in Resources */ = {isa = PBXBuildFile; fileRef = 8CA4F769308D126600436F4B /* script.js */; };
 		8CA4F778308D126600436F4B /* style.css in Resources */ = {isa = PBXBuildFile; fileRef = 8CA4F76A308D126600436F4B /* style.css */; };
 		8CA4F779308D126600436F4B /* manifest.json in Resources */ = {isa = PBXBuildFile; fileRef = 8CA4F76B308D126600436F4B /* manifest.json */; };
+		8CA4F790308D126600436F4B /* Sparkle in Frameworks */ = {isa = PBXBuildFile; productRef = 8CA4F792308D126600436F4B /* Sparkle */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -101,6 +102,7 @@
 		8CA4F72C308D126600436F4B /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		8CA4F72F308D126600436F4B /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/Main.storyboard; sourceTree = "<group>"; };
 		8CA4F731308D126600436F4B /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		8CA4F793308D126600436F4B /* macOS (App).entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = "macOS (App).entitlements"; sourceTree = "<group>"; };
 		8CA4F736308D126600436F4B /* Tube Archivist Companion Extension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = "Tube Archivist Companion Extension.appex"; sourceTree = BUILT_PRODUCTS_DIR; };
 		8CA4F73B308D126600436F4B /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		8CA4F740308D126600436F4B /* Tube Archivist Companion Extension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = "Tube Archivist Companion Extension.appex"; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -123,6 +125,7 @@
 		8CA4F727308D126600436F4B /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			files = (
+				8CA4F790308D126600436F4B /* Sparkle in Frameworks */,
 			);
 		};
 		8CA4F733308D126600436F4B /* Frameworks */ = {
@@ -210,6 +213,7 @@
 				8CA4F72C308D126600436F4B /* AppDelegate.swift */,
 				8CA4F72E308D126600436F4B /* Main.storyboard */,
 				8CA4F731308D126600436F4B /* Info.plist */,
+				8CA4F793308D126600436F4B /* macOS (App).entitlements */,
 			);
 			path = "macOS (App)";
 			sourceTree = "<group>";
@@ -282,6 +286,9 @@
 				8CA4F743308D126600436F4B /* PBXTargetDependency */,
 			);
 			name = "Tube Archivist Companion (macOS)";
+			packageProductDependencies = (
+				8CA4F792308D126600436F4B /* Sparkle */,
+			);
 			productName = "Tube Archivist Companion (macOS)";
 			productReference = 8CA4F72A308D126600436F4B /* Tube Archivist Companion.app */;
 			productType = "com.apple.product-type.application";
@@ -349,6 +356,9 @@
 			);
 			mainGroup = 8CA4F704308D126500436F4B;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				8CA4F791308D126600436F4B /* XCRemoteSwiftPackageReference "Sparkle" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 8CA4F719308D126600436F4B /* Products */;
 			projectDirPath = "";
@@ -839,6 +849,7 @@
 				CURRENT_PROJECT_VERSION = 1;
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_HARDENED_RUNTIME = YES;
+				CODE_SIGN_ENTITLEMENTS = "macOS (App)/macOS (App).entitlements";
 				ENABLE_OUTGOING_NETWORK_CONNECTIONS = YES;
 				ENABLE_USER_SELECTED_FILES = readonly;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -882,6 +893,7 @@
 				CURRENT_PROJECT_VERSION = 1;
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_HARDENED_RUNTIME = YES;
+				CODE_SIGN_ENTITLEMENTS = "macOS (App)/macOS (App).entitlements";
 				ENABLE_OUTGOING_NETWORK_CONNECTIONS = YES;
 				ENABLE_USER_SELECTED_FILES = readonly;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -959,6 +971,25 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		8CA4F791308D126600436F4B /* XCRemoteSwiftPackageReference "Sparkle" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/sparkle-project/Sparkle";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 2.10.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		8CA4F792308D126600436F4B /* Sparkle */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 8CA4F791308D126600436F4B /* XCRemoteSwiftPackageReference "Sparkle" */;
+			productName = Sparkle;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 8CA4F705308D126500436F4B /* Project object */;
 	validationLevel = 1;
