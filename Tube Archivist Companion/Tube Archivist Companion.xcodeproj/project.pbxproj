@@ -626,7 +626,7 @@
 					"-framework",
 					SafariServices,
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = media.kitt.TubeArchivistCompanion.Extension;
+				PRODUCT_BUNDLE_IDENTIFIER = com.kittmedia.TubeArchivistCompanion.Extension;
 				PRODUCT_NAME = "Tube Archivist Companion Extension";
 				SDKROOT = iphoneos;
 				SKIP_INSTALL = YES;
@@ -660,7 +660,7 @@
 					"-framework",
 					SafariServices,
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = media.kitt.TubeArchivistCompanion.Extension;
+				PRODUCT_BUNDLE_IDENTIFIER = com.kittmedia.TubeArchivistCompanion.Extension;
 				PRODUCT_NAME = "Tube Archivist Companion Extension";
 				SDKROOT = iphoneos;
 				SKIP_INSTALL = YES;
@@ -702,7 +702,7 @@
 					"-framework",
 					WebKit,
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = media.kitt.TubeArchivistCompanion;
+				PRODUCT_BUNDLE_IDENTIFIER = com.kittmedia.TubeArchivistCompanion;
 				PRODUCT_NAME = "Tube Archivist Companion";
 				SDKROOT = iphoneos;
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
@@ -743,7 +743,7 @@
 					"-framework",
 					WebKit,
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = media.kitt.TubeArchivistCompanion;
+				PRODUCT_BUNDLE_IDENTIFIER = com.kittmedia.TubeArchivistCompanion;
 				PRODUCT_NAME = "Tube Archivist Companion";
 				SDKROOT = iphoneos;
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
@@ -781,7 +781,7 @@
 					"-framework",
 					SafariServices,
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = media.kitt.TubeArchivistCompanion.Extension;
+				PRODUCT_BUNDLE_IDENTIFIER = com.kittmedia.TubeArchivistCompanion.Extension;
 				PRODUCT_NAME = "Tube Archivist Companion Extension";
 				SDKROOT = macosx;
 				SKIP_INSTALL = YES;
@@ -817,7 +817,7 @@
 					"-framework",
 					SafariServices,
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = media.kitt.TubeArchivistCompanion.Extension;
+				PRODUCT_BUNDLE_IDENTIFIER = com.kittmedia.TubeArchivistCompanion.Extension;
 				PRODUCT_NAME = "Tube Archivist Companion Extension";
 				SDKROOT = macosx;
 				SKIP_INSTALL = YES;
@@ -858,7 +858,7 @@
 					"-framework",
 					WebKit,
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = media.kitt.TubeArchivistCompanion;
+				PRODUCT_BUNDLE_IDENTIFIER = com.kittmedia.TubeArchivistCompanion;
 				PRODUCT_NAME = "Tube Archivist Companion";
 				REGISTER_APP_GROUPS = YES;
 				SDKROOT = macosx;
@@ -900,7 +900,7 @@
 					"-framework",
 					WebKit,
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = media.kitt.TubeArchivistCompanion;
+				PRODUCT_BUNDLE_IDENTIFIER = com.kittmedia.TubeArchivistCompanion;
 				PRODUCT_NAME = "Tube Archivist Companion";
 				REGISTER_APP_GROUPS = YES;
 				SDKROOT = macosx;

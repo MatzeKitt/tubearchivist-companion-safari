@@ -16,7 +16,7 @@ import SafariServices
 typealias PlatformViewController = NSViewController
 #endif
 
-let extensionBundleIdentifier = "media.kitt.TubeArchivistCompanion.Extension"
+let extensionBundleIdentifier = "com.kittmedia.TubeArchivistCompanion.Extension"
 
 class ViewController: PlatformViewController, WKNavigationDelegate, WKScriptMessageHandler {
 

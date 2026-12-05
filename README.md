@@ -23,7 +23,7 @@ The extension itself is upstream's code. This repository adds the Safari manifes
 5. Open the extension popup, enter your Tube Archivist URL and API key and click **Save**.
 6. When Safari asks for access to your Tube Archivist server, allow it.
 
-The project is signed for team `QR2CW5GWB2` with the bundle identifier `media.kitt.TubeArchivistCompanion`. Change both under *Signing & Capabilities* to build with a different account.
+The project is signed for team `QR2CW5GWB2` with the bundle identifier `com.kittmedia.TubeArchivistCompanion`. Change both under *Signing & Capabilities* to build with a different account.
 
 ## Safari differences
 
