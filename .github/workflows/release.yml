@@ -27,8 +27,10 @@ permissions:
 
 jobs:
   release:
-    runs-on: macos-26
+    # The project is in Xcode 27's file format, which the macos-26 image's Xcode 26 can't open.
+    runs-on: xcode-27
     env:
+      DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
       PROJECT: Tube Archivist Companion/Tube Archivist Companion.xcodeproj
       SCHEME: Tube Archivist Companion (macOS)
       APP_NAME: Tube Archivist Companion
@@ -184,8 +186,8 @@ jobs:
           fi
           # The key is a base64 Ed25519 seed. Derive its public key and compare it with the
           # app's, or installed apps would reject the update. macOS' LibreSSL lacks Ed25519.
-          openssl="$(brew --prefix openssl@3 2>/dev/null)/bin/openssl"
-          [ -x "$openssl" ] || { brew install openssl@3; openssl="$(brew --prefix openssl@3)/bin/openssl"; }
+          openssl="$(brew --prefix openssl)/bin/openssl"
+          [ -x "$openssl" ] || { brew install openssl; openssl="$(brew --prefix openssl)/bin/openssl"; }
           public_key=$({ printf '302e020100300506032b657004220420' | xxd -r -p
             echo "$SPARKLE_PRIVATE_KEY" | base64 --decode | head -c 32
           } | "$openssl" pkey -inform DER -pubout -outform DER | tail -c 32 | base64)
