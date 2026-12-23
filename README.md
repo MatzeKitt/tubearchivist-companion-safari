@@ -6,8 +6,8 @@ The extension itself is upstream's code. This repository adds the Safari manifes
 
 ## Installing on macOS
 
-1. Download `Tube-Archivist-Companion-x.y.z.zip` from the [latest release](https://github.com/MatzeKitt/tubearchivist-companion-safari/releases/latest).
-2. Unzip it and move `Tube Archivist Companion.app` to Applications.
+1. Download `Tube-Archivist-Companion-x.y.z.dmg` from the [latest release](https://github.com/MatzeKitt/tubearchivist-companion-safari/releases/latest).
+2. Open it and drag `Tube Archivist Companion.app` to Applications.
 3. Open the app once, then enable the extension in Safari → Settings → Extensions.
 4. Continue with step 4 of [Build and run](#build-and-run).
 
@@ -92,7 +92,7 @@ git push origin v0.5.0
 
 The tag must match the version in `extension/manifest.json`, which `scripts/sync-upstream.sh` sets to upstream's version. For a Safari-only fix on the same upstream version, add a revision: `v0.5.0-1`, `v0.5.0-2`, and so on. The [release workflow](.github/workflows/release.yml) sets `MARKETING_VERSION` to the upstream version and `CURRENT_PROJECT_VERSION` to the version plus the revision (`0.5.0.1`). The release notes come from the tag message. A lightweight tag gets a list of commits since the previous tag instead.
 
-The workflow archives the `Tube Archivist Companion (macOS)` scheme with the Developer ID Application certificate and the hardened runtime. It exports the archive with [ExportOptions-DeveloperID.plist](Tube%20Archivist%20Companion/ExportOptions-DeveloperID.plist), which re-signs Sparkle's nested helpers, notarizes the app and staples the ticket. It publishes the zipped app together with `appcast.xml`, the Sparkle feed the app reads from the latest release. Signing needs these repository secrets:
+The workflow archives the `Tube Archivist Companion (macOS)` scheme with the Developer ID Application certificate and the hardened runtime. It exports the archive with [ExportOptions-DeveloperID.plist](Tube%20Archivist%20Companion/ExportOptions-DeveloperID.plist), which re-signs Sparkle's nested helpers, notarizes the app and staples the ticket. It publishes the app in a disk image together with `appcast.xml`, the Sparkle feed the app reads from the latest release. Signing needs these repository secrets:
 
 | Secret | Content |
 | --- | --- |
