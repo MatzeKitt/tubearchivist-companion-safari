@@ -14,6 +14,10 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     /// Sparkle's updater. The feed and public key are set in Info.plist (`SUFeedURL`, `SUPublicEDKey`).
     private let updaterController = SPUStandardUpdaterController(startingUpdater: true, updaterDelegate: nil, userDriverDelegate: nil)
 
+    func applicationWillFinishLaunching(_ notification: Notification) {
+        CrashReporter.start()
+    }
+
     func applicationDidFinishLaunching(_ notification: Notification) {
         addCheckForUpdatesMenuItem()
     }

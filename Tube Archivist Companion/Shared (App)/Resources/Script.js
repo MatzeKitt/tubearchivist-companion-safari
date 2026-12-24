@@ -22,3 +22,14 @@ function openPreferences() {
 }
 
 document.querySelector("button.open-preferences").addEventListener("click", openPreferences);
+
+const crashReports = document.querySelector(".crash-reports input");
+
+// enabled is the stored setting, passed by ViewController
+function showCrashReports(enabled) {
+    crashReports.checked = enabled;
+}
+
+crashReports.addEventListener("change", () => {
+    webkit.messageHandlers.controller.postMessage({ sendsCrashReports: crashReports.checked });
+});

@@ -44,6 +44,12 @@
 		8CA4F778308D126600436F4B /* style.css in Resources */ = {isa = PBXBuildFile; fileRef = 8CA4F76A308D126600436F4B /* style.css */; };
 		8CA4F779308D126600436F4B /* manifest.json in Resources */ = {isa = PBXBuildFile; fileRef = 8CA4F76B308D126600436F4B /* manifest.json */; };
 		8CA4F790308D126600436F4B /* Sparkle in Frameworks */ = {isa = PBXBuildFile; productRef = 8CA4F792308D126600436F4B /* Sparkle */; };
+		8CA4F797308D126600436F4B /* CrashReporter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8CA4F794308D126600436F4B /* CrashReporter.swift */; };
+		8CA4F798308D126600436F4B /* CrashReporterDSN.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8CA4F795308D126600436F4B /* CrashReporterDSN.swift */; };
+		8CA4F79A308D126600436F4B /* Sentry in Frameworks */ = {isa = PBXBuildFile; productRef = 8CA4F799308D126600436F4B /* Sentry */; };
+		8CA4F79B308D126600436F4B /* CrashReporter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8CA4F794308D126600436F4B /* CrashReporter.swift */; };
+		8CA4F79C308D126600436F4B /* CrashReporterDSN.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8CA4F795308D126600436F4B /* CrashReporterDSN.swift */; };
+		8CA4F79E308D126600436F4B /* Sentry in Frameworks */ = {isa = PBXBuildFile; productRef = 8CA4F79D308D126600436F4B /* Sentry */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -114,18 +120,22 @@
 		8CA4F769308D126600436F4B /* script.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; name = script.js; path = ../../extension/script.js; sourceTree = "<group>"; };
 		8CA4F76A308D126600436F4B /* style.css */ = {isa = PBXFileReference; lastKnownFileType = text.css; name = style.css; path = ../../extension/style.css; sourceTree = "<group>"; };
 		8CA4F76B308D126600436F4B /* manifest.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; name = manifest.json; path = ../../extension/manifest.json; sourceTree = "<group>"; };
+		8CA4F794308D126600436F4B /* CrashReporter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CrashReporter.swift; sourceTree = "<group>"; };
+		8CA4F795308D126600436F4B /* CrashReporterDSN.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CrashReporterDSN.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
 		8CA4F715308D126600436F4B /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			files = (
+				8CA4F79A308D126600436F4B /* Sentry in Frameworks */,
 			);
 		};
 		8CA4F727308D126600436F4B /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			files = (
 				8CA4F790308D126600436F4B /* Sparkle in Frameworks */,
+				8CA4F79E308D126600436F4B /* Sentry in Frameworks */,
 			);
 		};
 		8CA4F733308D126600436F4B /* Frameworks */ = {
@@ -158,6 +168,8 @@
 			isa = PBXGroup;
 			children = (
 				8CA4F710308D126500436F4B /* ViewController.swift */,
+				8CA4F794308D126600436F4B /* CrashReporter.swift */,
+				8CA4F795308D126600436F4B /* CrashReporterDSN.swift */,
 				8CA4F711308D126600436F4B /* Assets.xcassets */,
 				8CA4F70A308D126500436F4B /* Resources */,
 			);
@@ -267,6 +279,9 @@
 				8CA4F739308D126600436F4B /* PBXTargetDependency */,
 			);
 			name = "Tube Archivist Companion (iOS)";
+			packageProductDependencies = (
+				8CA4F799308D126600436F4B /* Sentry */,
+			);
 			productName = "Tube Archivist Companion (iOS)";
 			productReference = 8CA4F718308D126600436F4B /* Tube Archivist Companion.app */;
 			productType = "com.apple.product-type.application";
@@ -288,6 +303,7 @@
 			name = "Tube Archivist Companion (macOS)";
 			packageProductDependencies = (
 				8CA4F792308D126600436F4B /* Sparkle */,
+				8CA4F79D308D126600436F4B /* Sentry */,
 			);
 			productName = "Tube Archivist Companion (macOS)";
 			productReference = 8CA4F72A308D126600436F4B /* Tube Archivist Companion.app */;
@@ -358,6 +374,7 @@
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
 				8CA4F791308D126600436F4B /* XCRemoteSwiftPackageReference "Sparkle" */,
+				8CA4F796308D126600436F4B /* XCRemoteSwiftPackageReference "Sentry" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 8CA4F719308D126600436F4B /* Products */;
@@ -426,6 +443,8 @@
 		8CA4F714308D126600436F4B /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			files = (
+				8CA4F797308D126600436F4B /* CrashReporter.swift in Sources */,
+				8CA4F798308D126600436F4B /* CrashReporterDSN.swift in Sources */,
 				8CA4F74E308D126600436F4B /* ViewController.swift in Sources */,
 				8CA4F71C308D126600436F4B /* AppDelegate.swift in Sources */,
 				8CA4F71E308D126600436F4B /* SceneDelegate.swift in Sources */,
@@ -434,6 +453,8 @@
 		8CA4F726308D126600436F4B /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			files = (
+				8CA4F79B308D126600436F4B /* CrashReporter.swift in Sources */,
+				8CA4F79C308D126600436F4B /* CrashReporterDSN.swift in Sources */,
 				8CA4F74F308D126600436F4B /* ViewController.swift in Sources */,
 				8CA4F72D308D126600436F4B /* AppDelegate.swift in Sources */,
 			);
@@ -981,6 +1002,14 @@
 				minimumVersion = 2.10.0;
 			};
 		};
+		8CA4F796308D126600436F4B /* XCRemoteSwiftPackageReference "Sentry" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/getsentry/sentry-cocoa";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 9.38.0;
+			};
+		};
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
@@ -988,6 +1017,16 @@
 			isa = XCSwiftPackageProductDependency;
 			package = 8CA4F791308D126600436F4B /* XCRemoteSwiftPackageReference "Sparkle" */;
 			productName = Sparkle;
+		};
+		8CA4F799308D126600436F4B /* Sentry */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 8CA4F796308D126600436F4B /* XCRemoteSwiftPackageReference "Sentry" */;
+			productName = Sentry;
+		};
+		8CA4F79D308D126600436F4B /* Sentry */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 8CA4F796308D126600436F4B /* XCRemoteSwiftPackageReference "Sentry" */;
+			productName = Sentry;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};
