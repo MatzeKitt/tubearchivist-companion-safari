@@ -37,6 +37,8 @@ class ViewController: PlatformViewController, WKNavigationDelegate, WKScriptMess
     }
 
     func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
+        webView.evaluateJavaScript("showCrashReports(\(CrashReporter.isEnabled))")
+
 #if os(iOS)
         webView.evaluateJavaScript("show('ios')")
 #elseif os(macOS)
@@ -60,6 +62,11 @@ class ViewController: PlatformViewController, WKNavigationDelegate, WKScriptMess
     }
 
     func userContentController(_ userContentController: WKUserContentController, didReceive message: WKScriptMessage) {
+        if let setting = message.body as? [String: Bool], let sendsCrashReports = setting["sendsCrashReports"] {
+            UserDefaults.standard.set(sendsCrashReports, forKey: CrashReporter.enabledKey)
+            return
+        }
+
 #if os(macOS)
         if (message.body as! String != "open-preferences") {
             return

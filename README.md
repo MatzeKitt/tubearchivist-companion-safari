@@ -37,6 +37,23 @@ The app updates itself with [Sparkle](https://sparkle-project.org). It checks fo
 
 The project is signed for team `QR2CW5GWB2` with the bundle identifier `com.kittmedia.TubeArchivistCompanion`. Change both under *Signing & Capabilities* to build with a different account.
 
+## Crash reports
+
+When the app crashes, it sends a report to the developer the next time it starts, so the crash can be fixed. To turn that off, open it and uncheck "Send crash reports".
+
+The reports go to `rustrak.kittmedia.com`, the developer's own server. It runs [Rustrak](https://rustrak.dev), an open source error tracker, so no third party receives them. The app creates them with the [Sentry SDK](https://github.com/getsentry/sentry-cocoa).
+
+A report contains:
+
+- where in the code the app crashed, and what its other threads were doing at that moment
+- the error message, and the file paths of the app and the system libraries it uses (on a Mac, these contain your user name if the app is in your home folder)
+- the version of the app and when it was started
+- the device model, the system version, the region setting and the memory
+
+It contains no account and no ID of you or your device. As with every connection, the server sees the IP address the report comes from. Nothing is sent unless the app crashes: no usage statistics, no network requests and no screenshots. The extension itself, which runs in Safari, sends no reports.
+
+For development: [`CrashReporter.swift`](Tube%20Archivist%20Companion/Shared%20(App)/CrashReporter.swift) is the same in all of the developer's apps, and [`CrashReporterDSN.swift`](Tube%20Archivist%20Companion/Shared%20(App)/CrashReporterDSN.swift) names the Rustrak project the reports go to, one per app and platform. Debug builds report nothing, unless they get a DSN in the environment variable `CRASH_REPORTER_DSN`. Then `kill -SEGV <pid>` makes a report to try it with. Crashes aren't reported while a debugger is attached.
+
 ## Safari differences
 
 Tube Archivist only accepts cross-origin requests from `chrome-extension://` and `moz-extension://` origins. Safari's origin is `safari-web-extension://`, but Safari skips the CORS check for the background script on hosts the extension has been granted. Because the server URL is user-defined, the manifest declares `optional_host_permissions`. The popup requests access to the server host when you click **Save** ([patch](patches/0001-popup-request-server-host-access.patch)).
